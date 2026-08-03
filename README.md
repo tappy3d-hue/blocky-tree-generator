@@ -5,12 +5,13 @@ Roblox Studio 用のプラグインです。通常の Part（ブロック）だ�
 - Version: `1.5.2`
 - 対応環境: Roblox Studio（プラグインとしてインストール）
 - UI言語: 日本語
+- 配布形式: `BlockyTreeGenerator_PluginPackage.rbxmx`（スクリプト本体＋`Templates`フォルダを同梱した完成版パッケージ）
 
 ## 目次
 
-- [重要: 動作にはTemplatesフォルダが必須](#重要-動作にはtemplatesフォルダが必須)
-- [特徴](#特徴)
 - [インストール](#インストール)
+- [重要: このプラグインはTemplatesフォルダに依存しています](#重要-このプラグインはtemplatesフォルダに依存しています)
+- [特徴](#特徴)
 - [基本的な使い方](#基本的な使い方)
 - [生成タブ](#生成タブ)
 - [詳細設定モード](#詳細設定モード)
@@ -18,7 +19,20 @@ Roblox Studio 用のプラグインです。通常の Part（ブロック）だ�
 - [データの保存場所](#データの保存場所)
 - [注意点・既知の制約](#注意点既知の制約)
 
-## 重要: 動作にはTemplatesフォルダが必須
+## インストール
+
+このリポジトリの **`BlockyTreeGenerator_PluginPackage.rbxmx`** をダウンロードし、Roblox Studio のプラグインフォルダに配置してください。スクリプト本体と、動作に必須の `Templates` フォルダ（9種類の樹形モデル）が最初から同梱されています。
+
+1. `BlockyTreeGenerator_PluginPackage.rbxmx` をダウンロードする。
+2. Roblox Studio のプラグインフォルダに配置する。
+   - Windows: `%LOCALAPPDATA%\Roblox\Plugins`
+   - macOS: `~/Documents/Roblox/Plugins`
+3. Studio を再起動する（または「プラグイン」タブ →「プラグインフォルダ」から手動で反映）。
+4. Studio 上部の「プラグイン」タブに **Blocky Trees** ボタンが表示されます。クリックしてドックウィジェットを開閉します。
+
+> リポジトリ内の `BlockyTreeGenerator.plugin.lua` は、パッケージ内スクリプトのソースコードのみを取り出したものです。読む・編集する用途にお使いください。単体ではTemplatesフォルダが無いため動作しません（詳細は次項）。
+
+## 重要: このプラグインはTemplatesフォルダに依存しています
 
 このスクリプトは起動時に `script.Parent` 配下の **`Templates`** フォルダを参照し、そこに入っている9種類の樹形モデル（`BlockyTree_PartsOnly` や `BlockyTree_01_UmbrellaCrown` など、それぞれ `TrunkParts` / `LeafParts` フォルダを持つ Model）を複製して木を組み立てます。
 
@@ -27,12 +41,7 @@ local PACKAGE = script.Parent
 local TEMPLATES = PACKAGE:WaitForChild("Templates")
 ```
 
-そのため、**この `.lua` ファイル単体を Plugins フォルダに置いただけでは動作しません**。プラグインを配布・インストールする際は、以下のいずれかの形で「スクリプト」と「Templatesフォルダ（9個のテンプレートModelを含む）」をセットにする必要があります。
-
-- Roblox Studio 上で `Script` インスタンスと `Templates` フォルダを同じ親（例: `Folder` や `Model`）にまとめ、`.rbxm` / `.rbxmx` としてエクスポートしたものをプラグインとして配布する
-- Studio のプラグインフォルダに、このスクリプトと `Templates` フォルダを含む親コンテナごと保存する
-
-GitHubにアップロードする際も、`Templates` フォルダの中身（テンプレートモデル）を含む `.rbxm` などの形式を一緒に管理することを推奨します。単体の `.lua` はソースコード（リーディング用）としての位置づけになります。
+`BlockyTreeGenerator_PluginPackage.rbxmx` にはこの `Templates` フォルダがあらかじめ同梱されているため、上記の「インストール」手順どおりに `.rbxmx` を使えば問題なく動作します。`.lua` ファイルだけを Plugins フォルダに置いても、`Templates` フォルダが存在しないため「テンプレートが見つかりません」エラーになります。
 
 ## 特徴
 
